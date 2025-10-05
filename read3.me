@@ -1,0 +1,46 @@
+using System;
+
+class Program
+{
+    // Метод для нахождения НОД по алгоритму Евклида
+    static int GCD(int a, int b)
+    {
+        while (b != 0)
+        {
+            int temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
+    }
+
+    static void Main()
+    {
+        Console.Write("Введите числитель M: ");
+        int M = int.Parse(Console.ReadLine());
+        Console.Write("Введите знаменатель N: ");
+        int N = int.Parse(Console.ReadLine());
+
+        if (N == 0)
+        {
+            Console.WriteLine("Знаменатель не может быть равен нулю.");
+            return;
+        }
+
+        int gcd = GCD(Math.Abs(M), Math.Abs(N)); // ищем НОД по модулю, чтобы учесть отрицательные числа
+
+        // Сокращение дроби
+        M /= gcd;
+        N /= gcd;
+
+        // Вывод результата
+        if (N < 0)
+        {
+            // Чтобы знаменатель был положительным, переносим знак
+            M = -M;
+            N = -N;
+        }
+
+        Console.WriteLine($"Несократимая дробь: {M}/{N}");
+    }
+}

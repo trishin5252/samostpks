@@ -1,0 +1,36 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int low = 0;
+        int high = 63;
+        int mid;
+        Console.WriteLine("Загадайте число от 0 до 63, я попробую его угадать за 7 вопросов.");
+
+        for (int i = 0; i < 7; i++)
+        {
+            mid = (low + high) / 2;
+            Console.Write($"Ваше число больше {mid}? (да-1 / нет-0): ");
+            int answer;
+            while (!int.TryParse(Console.ReadLine(), out answer) || (answer != 0 && answer != 1))
+            {
+                Console.Write("Пожалуйста, введите 0 или 1: ");
+            }
+
+            if (answer == 1)
+            {
+                // число больше mid
+                low = mid + 1;
+            }
+            else
+            {
+                // число меньше или равно mid
+                high = mid;
+            }
+        }
+
+        Console.WriteLine($"Ваше число: {low}");
+    }
+}

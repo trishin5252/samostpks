@@ -1,0 +1,63 @@
+using System;
+
+class Program
+{
+    // Метод для вычисления факториала n!
+    static double Factorial(int n)
+    {
+        double result = 1;
+        for (int i = 2; i <= n; i++)
+        {
+            result *= i;
+        }
+        return result;
+    }
+
+    // Метод для вычисления n-го члена ряда Маклорена для e^x
+    static double MaclaurenTerm(int n, double x)
+    {
+        return Math.Pow(x, n) / Factorial(n);
+    }
+
+    // Метод для вычисления значения функции с помощью ряда Маклорена
+    static double ComputeFunction(double x, double epsilon)
+    {
+        double sum = 0.0;
+        int n = 0;
+        double term;
+        do
+        {
+            term = MaclaurenTerm(n, x);
+            sum += term;
+            n++;
+        } while (Math.Abs(term) >= epsilon);
+        return sum;
+    }
+
+    static void Main()
+    {
+        Console.Write("Введите значение x: ");
+        double x = double.Parse(Console.ReadLine());
+
+        Console.Write("Введите точность epsilon (< 0.01): ");
+        double epsilon = double.Parse(Console.ReadLine());
+
+        // Проверка правильности epsilon
+        if (epsilon >= 0.01 || epsilon <= 0)
+        {
+            Console.WriteLine("Ошибка: epsilon должно быть меньше 0.01 и больше 0.");
+            return;
+        }
+
+        Console.Write("Введите номер n для вычисления n-го члена ряда: ");
+        int nTerm = int.Parse(Console.ReadLine());
+
+        // Вычисление
+        double functionValue = ComputeFunction(x, epsilon);
+        double nthMember = MaclaurenTerm(nTerm, x);
+
+        // Вывод результата
+        Console.WriteLine($"\nЗначение функции e^{x} с точностью epsilon = {epsilon} равно: {functionValue}");
+        Console.WriteLine($"N-ый член ряда (n = {nTerm}) равен: {nthMember}");
+    }
+}

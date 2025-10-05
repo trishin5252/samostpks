@@ -1,0 +1,97 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Начальные запасы
+        Console.Write("Введите общий объем воды в мл: ");
+        int totalWater = int.Parse(Console.ReadLine());
+
+        Console.Write("Введите общий объем молока в мл: ");
+        int totalMilk = int.Parse(Console.ReadLine());
+
+        // Константы для напитков
+        const int waterAmericano = 300; // мл
+        const int priceAmericano = 150; // рублей
+
+        const int waterLatte = 30;     // мл
+        const int milkLatte = 270;     // мл
+        const int priceLatte = 170;    // рублей
+
+        // Учёт приготовленных напитков и заработка
+        int countAmericano = 0;
+        int countLatte = 0;
+        int totalEarnings = 0;
+
+        while (true)
+        {
+            // Проверка, хватит ли ингредиентов для хотя бы одного напитка
+            bool canMakeAmericano = totalWater >= waterAmericano;
+            bool canMakeLatte = totalWater >= waterLatte && totalMilk >= milkLatte;
+
+            if (!canMakeAmericano && !canMakeLatte)
+            {
+                Console.WriteLine("Ингредиенты подошли к концу. Обслуживание завершено.");
+                break;
+            }
+
+            // Запрос у посетителя
+            Console.Write("Что желаете? 1 - Американо, 2 - Латте, 0 - выйти: ");
+            int choice;
+            while (!int.TryParse(Console.ReadLine(), out choice) || choice < 0 || choice > 2)
+            {
+                Console.Write("Пожалуйста, введите 0, 1 или 2: ");
+            }
+
+            if (choice == 0)
+            {
+                Console.WriteLine("Обслуживание завершено по желанию.");
+                break;
+            }
+
+            if (choice == 1)
+            {
+                // Заказ американо
+                if (totalWater >= waterAmericano)
+                {
+                    totalWater -= waterAmericano;
+                    countAmericano++;
+                    totalEarnings += priceAmericano;
+                    Console.WriteLine("Ваш напиток готов.");
+                }
+                else
+                {
+                    Console.WriteLine("Не хватает воды для американо.");
+                }
+            }
+            else if (choice == 2)
+            {
+                // Заказ латте
+                if (totalWater >= waterLatte && totalMilk >= milkLatte)
+                {
+                    totalWater -= waterLatte;
+                    totalMilk -= milkLatte;
+                    countLatte++;
+                    totalEarnings += priceLatte;
+                    Console.WriteLine("Ваш напиток готов.");
+                }
+                else
+                {
+                    if (totalWater < waterLatte)
+                        Console.WriteLine("Не хватает воды для латте.");
+                    else
+                        Console.WriteLine("Не хватает молока для латте.");
+                }
+            }
+        }
+
+        // Итоговый отчёт
+        Console.WriteLine("\n--- Итоговый отчёт ---");
+        Console.WriteLine($"Остаток воды: {totalWater} мл");
+        Console.WriteLine($"Остаток молока: {totalMilk} мл");
+        Console.WriteLine($"Приготовлено американо: {countAmericano} штук");
+        Console.WriteLine($"Приготовлено латте: {countLatte} штук");
+        Console.WriteLine($"Общий заработок: {totalEarnings} рублей");
+    }
+}

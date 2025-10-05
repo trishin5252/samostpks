@@ -1,0 +1,52 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Ввод начальных данных
+        Console.Write("Введите начальное число бактерий N: ");
+        int bacteria = int.Parse(Console.ReadLine());
+
+        Console.Write("Введите количество капель антибиотика X: ");
+        int drops = int.Parse(Console.ReadLine());
+
+        int hour = 1; // счетчик часов
+        int antibioticEffect = 10; // количество бактерий, убитых в первый час
+
+        while (bacteria > 0 && drops > 0)
+        {
+            // 1. Увеличение бактерий в два раза
+            bacteria *= 2;
+
+            // 2. Уничтожение бактерий антибиотиком, если он еще действует
+            int bacteriaKilled = Math.Min(antibioticEffect, bacteria);
+            bacteria -= bacteriaKilled;
+
+            // Вывод количества бактерий в конце часа
+            Console.WriteLine($"После часа {hour}, бактерий осталось: {bacteria}");
+
+            // Обновляем параметры для следующего часа
+            hour++;
+            if (drops > 0)
+            {
+                drops--;
+                antibioticEffect = Math.Max(antibioticEffect - 1, 0); // убавляем эффект антибиотика
+            }
+
+            // Если бактерий или антибиотика больше не осталось, цикл завершится
+            if (bacteria == 0)
+            {
+                Console.WriteLine("Бактерий полностью уничтожены.");
+                break;
+            }
+            if (drops == 0 && antibioticEffect == 0)
+            {
+                Console.WriteLine("Антибиотик перестал действовать.");
+                break;
+            }
+        }
+
+        Console.WriteLine("Процесс завершён.");
+    }
+}

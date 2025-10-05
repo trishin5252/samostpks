@@ -1,0 +1,59 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Ввод данных
+        Console.Write("Введите количество модулей n: ");
+        int n = int.Parse(Console.ReadLine());
+
+        Console.Write("Введите размер модуля a (длина): ");
+        int a = int.Parse(Console.ReadLine());
+
+        Console.Write("Введите размер модуля b (ширина): ");
+        int b = int.Parse(Console.ReadLine());
+
+        Console.Write("Введите ширину поля w: ");
+        int w = int.Parse(Console.ReadLine());
+
+        Console.Write("Введите высоту поля h: ");
+        int h = int.Parse(Console.ReadLine());
+
+        // Бинарный поиск по возможной толщине d
+        int left = 0;
+        int right = Math.Min(w, h); // максимально возможная толщина не может превышать минимальную сторону поля
+        int maxD = 0;
+
+        while (left <= right)
+        {
+            int mid = (left + right) / 2; // текущая проверяемая толщина d
+            if (CanPlaceModules(n, a, b, w, h, mid))
+            {
+                maxD = mid; // обновляем максимум
+                left = mid + 1; // ищем дальше
+            }
+            else
+            {
+                right = mid - 1; // уменьшаем толщину
+            }
+        }
+
+        Console.WriteLine($"Максимальная толщина защитного слоя d: {maxD} метров");
+    }
+
+    // Метод для проверки, можно ли разместить n модулей с защитой толщиной d
+    static bool CanPlaceModules(int n, int a, int b, int w, int h, int d)
+    {
+        // Размер каждого модуля с защитой
+        int moduleWidth = a + 2 * d;
+        int moduleHeight = b + 2 * d;
+
+        int maxModulesInRow = w / moduleWidth;
+        int maxModulesInColumn = h / moduleHeight;
+
+        int totalModules = maxModulesInRow * maxModulesInColumn;
+
+        return totalModules >= n;
+    }
+}

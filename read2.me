@@ -1,0 +1,41 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Введите шестизначный номер билета: ");
+        int ticketNumber = int.Parse(Console.ReadLine());
+
+        // Проверка, что число шестизначное
+        if (ticketNumber < 100000 || ticketNumber > 999999)
+        {
+            Console.WriteLine("Ошибка: номер билета должен быть шестизначным.");
+            return;
+        }
+
+        // Разбор номера билета на цифры
+        int firstDigit = ticketNumber / 100000;
+        int secondDigit = (ticketNumber / 10000) % 10;
+        int thirdDigit = (ticketNumber / 1000) % 10;
+        int fourthDigit = (ticketNumber / 100) % 10;
+        int fifthDigit = (ticketNumber / 10) % 10;
+        int sixthDigit = ticketNumber % 10;
+
+        // Сумма первых трех цифр
+        int sumFirstThree = firstDigit + secondDigit + thirdDigit;
+
+        // Сумма последних трех цифр
+        int sumLastThree = fourthDigit + fifthDigit + sixthDigit;
+
+        // Проверка, счастливый ли билет
+        if (sumFirstThree == sumLastThree)
+        {
+            Console.WriteLine("Билет счастливый!");
+        }
+        else
+        {
+            Console.WriteLine("Билет не счастливый.");
+        }
+    }
+}
